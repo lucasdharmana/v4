@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/character-animation.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELL WELL WELL - The Truth About Crypto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;700&family=Dancing+Script:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --cream: #FFF8E7;
+            --cream-dark: #FFE4C4;
+            --dark-navy: #1A1A2E;
+            --teal: #4ECDC4;
+            --red: #FF6B6B;
+            --crimson: #DC143C;
+            --yellow: #FFE66D;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Geometric Background from v1 */
+        .background-geometry {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        .sun-rays {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120%;
+            height: 120%;
+        }
+        
+        .sun-rays line {
+            stroke: var(--teal);
+            stroke-width: 2;
+            opacity: 0.2;
+        }
+        
+        /* Live Ticker from v1 */
+        .live-ticker {
+            background: var(--crimson);
+            color: white;
+            padding: 8px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            overflow: hidden;
+            border-bottom: 3px solid #8B0000;
+        }
+        
+        .live-badge {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--yellow);
+            color: var(--dark-navy);
+            padding: 4px 12px;
+            font-weight: bold;
+            font-size: 11px;
+            letter-spacing: 2px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+        
+        .ticker-content {
+            display: flex;
+            animation: scroll 30s linear infinite;
+            padding-left: 100px;
+        }
+        
+        .ticker-item {
+            white-space: nowrap;
+            padding: 0 40px;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Header Section - v1 style */
+        .hero-section {
+            padding: 50px 20px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-container {
+            display: inline-block;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .speech-bubble {
+            background: white;
+            border: 4px solid var(--dark-navy);
+            border-radius: 50% 50% 50% 5%;
+            padding: 30px 70px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .thought-trail {
+            position: absolute;
+            bottom: -45px;
+            left: 30px;
+        }
+        
+        .thought-bubble-small {
+            background: white;
+            border: 4px solid var(--dark-navy);
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .thought-bubble-small:nth-child(1) {
+            width: 35px;
+            height: 35px;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .thought-bubble-small:nth-child(2) {
+            width: 22px;
+            height: 22px;
+            bottom: -5px;
+            left: -25px;
+        }
+        
+        .thought-bubble-small:nth-child(3) {
+            width: 15px;
+            height: 15px;
+            bottom: -10px;
+            left: -40px;
+        }
+        
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 70px;
+            font-weight: 700;
+            color: var(--dark-navy);
+            letter-spacing: 2px;
+        }
+        
+        .contract-address {
+            background: var(--red);
+            color: white;
+            padding: 12px 50px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            display: inline-block;
+            transform: rotate(-2deg);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            margin-top: 30px;
+            border: 3px solid var(--dark-navy);
+        }
+        
+        /* Category Navigation - v2 layout, v1 style */
+        .regions-wrapper {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .regions-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border: 4px solid var(--dark-navy);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .region-button {
+            background: white;
+            border: 3px solid var(--dark-navy);
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        
+        .region-button:hover {
+            background: var(--teal);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(78, 205, 196, 0.4);
+        }
+        
+        .region-flag {
+            font-size: 24px;
+        }
+        
+        /* Main 3-Column Layout from v2 */
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Left Sidebar - v1 style */
+        .sidebar-left {
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+        
+        .trending-section {
+            background: white;
+            border: 4px solid var(--dark-navy);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, var(--teal), var(--red));
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .trending-item {
+            padding: 15px;
+            border-bottom: 2px dashed var(--dark-navy);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+        
+        .trending-item:hover {
+            background: var(--yellow);
+            transform: translateX(5px);
+        }
+        
+        .trending-rank {
+            display: inline-block;
+            background: var(--red);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        /* Center Content Area */
+        .content-center {
+            min-height: 100vh;
+        }
+        
+        /* Breaking News Header - v1 style */
+        .breaking-header {
+            text-align: center;
+            margin: 0 0 40px;
+        }
+        
+        .breaking-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 64px;
+            letter-spacing: 8px;
+            color: var(--dark-navy);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .breaking-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--red), var(--teal), var(--yellow));
+        }
+        
+        /* Hero Article - v2 layout, v1 style */
+        .hero-article {
+            background: white;
+            border: 4px solid var(--dark-navy);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .hero-article:hover {
+            transform: translateY(-8px) rotate(-1deg);
+            box-shadow: 15px 15px 0 var(--yellow), 0 20px 50px rgba(0,0,0,0.2);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--teal), var(--red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            padding: 40px;
+        }
+        
+        .article-category {
+            display: inline-block;
+            background: var(--red);
+            color: white;
+            padding: 8px 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-radius: 25px;
+            border: 3px solid var(--dark-navy);
+        }
+        
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--dark-navy);
+            letter-spacing: 2px;
+        }
+        
+        .hero-excerpt {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Articles Grid - v2 layout, v1 style */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .article-card {
+            background: white;
+            border: 4px solid var(--dark-navy);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .article-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--teal), var(--red), var(--yellow));
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .article-card:hover::before {
+            opacity: 1;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-8px) rotate(-2deg);
+            box-shadow: 10px 10px 0 var(--yellow), 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--red) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+        }
+        
+        .article-content {
+            padding: 25px;
+        }
+        
+        .article-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--dark-navy);
+            letter-spacing: 1px;
+        }
+        
+        .article-excerpt {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .read-more {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed var(--dark-navy);
+            font-weight: bold;
+            color: var(--red);
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .article-card:hover .read-more {
+            color: var(--teal);
+            transform: translateX(5px);
+        }
+        
+        /* Right Sidebar - v1 style */
+        .sidebar-right {
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+        
+        .ad-space {
+            background: linear-gradient(135deg, var(--teal), var(--red));
+            border: 4px solid var(--dark-navy);
+            border-radius: 15px;
+            height: 300px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 8px 8px 0 var(--yellow);
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .social-feed {
+            background: white;
+            border: 4px solid var(--dark-navy);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .social-feed .section-title {
+            background: linear-gradient(135deg, var(--red), var(--yellow));
+        }
+        
+        .tweet-item {
+            padding: 15px;
+            border-bottom: 2px dashed var(--dark-navy);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .tweet-item:last-child {
+            border-bottom: none;
+        }
+        
+        .tweet-author {
+            font-weight: bold;
+            color: var(--teal);
+            margin-bottom: 5px;
+        }
+        
+        /* Article Modal */
+        .article-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            z-index: 10000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .article-modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .article-modal-content {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+            border: 5px solid var(--dark-navy);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            padding: 50px;
+            position: relative;
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--red);
+            color: white;
+            border: 3px solid var(--dark-navy);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            background: var(--dark-navy);
+            transform: rotate(90deg) scale(1.1);
+        }
+        
+        .modal-article-category {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            border-radius: 25px;
+            border: 3px solid var(--dark-navy);
+        }
+        
+        .modal-article-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            line-height: 1.1;
+            color: var(--dark-navy);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+        
+        .modal-article-body {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--dark-navy);
+        }
+        
+        .modal-article-body p {
+            margin-bottom: 20px;
+        }
+        
+        .modal-article-body p:first-child::first-letter {
+            font-size: 72px;
+            line-height: 1;
+            float: left;
+            margin: 5px 15px 0 0;
+            font-weight: bold;
+            color: var(--red);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .sidebar-left,
+            .sidebar-right {
+                position: static;
+            }
+            
+            .sidebar-left {
+                order: 2;
+            }
+            
+            .content-center {
+                order: 1;
+            }
+            
+            .sidebar-right {
+                order: 3;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 50px;
+            }
+            
+            .speech-bubble {
+                padding: 20px 40px;
+            }
+            
+            .breaking-title {
+                font-size: 42px;
+            }
+            
+            .hero-image {
+                height: 250px;
+                font-size: 80px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .regions-container {
+                gap: 10px;
+            }
+            
+            .region-button {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Geometry -->
+    <div class="background-geometry">
+        <svg class="sun-rays" viewBox="0 0 1000 1000">
+            <line x1="500" y1="500" x2="50" y2="50" />
+            <line x1="500" y1="500" x2="950" y2="50" />
+            <line x1="500" y1="500" x2="50" y2="950" />
+            <line x1="500" y1="500" x2="950" y2="950" />
+            <line x1="500" y1="500" x2="500" y2="50" />
+            <line x1="500" y1="500" x2="500" y2="950" />
+            <line x1="500" y1="500" x2="50" y2="500" />
+            <line x1="500" y1="500" x2="950" y2="500" />
+        </svg>
+    </div>
+
+    <!-- Live Ticker -->
+    <div class="live-ticker">
+        <span class="live-badge">LIVE</span>
+        <div class="ticker-content">
+            <span class="ticker-item">BREAKING: Major Development In Crypto Space</span>
+            <span class="ticker-item">EXCLUSIVE: Industry Insider Reveals All</span>
+            <span class="ticker-item">URGENT: Market Update Just In</span>
+            <span class="ticker-item">ALERT: Community React To Latest News</span>
+            <span class="ticker-item">FLASH: Breaking Story Developing</span>
+            <span class="ticker-item">BREAKING: Major Development In Crypto Space</span>
+            <span class="ticker-item">EXCLUSIVE: Industry Insider Reveals All</span>
+            <span class="ticker-item">URGENT: Market Update Just In</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="logo-container">
+            <div class="speech-bubble">
+                <div class="logo-text">Well Well Well</div>
+            </div>
+            <div class="thought-trail">
+                <div class="thought-bubble-small"></div>
+                <div class="thought-bubble-small"></div>
+                <div class="thought-bubble-small"></div>
+            </div>
+        </div>
+        <div class="contract-address">CA: COMING SOON...</div>
+    </section>
+
+    <!-- Category Navigation -->
+    <div class="regions-wrapper">
+        <div class="regions-container">
+            <button class="region-button">
+                <span class="region-flag">🌍</span>
+                <span class="region-name">SECTION 1</span>
+            </button>
+            <button class="region-button">
+                <span class="region-flag">🌏</span>
+                <span class="region-name">SECTION 2</span>
+            </button>
+            <button class="region-button">
+                <span class="region-flag">🌎</span>
+                <span class="region-name">SECTION 3</span>
+            </button>
+            <button class="region-button">
+                <span class="region-flag">🌐</span>
+                <span class="region-name">SECTION 4</span>
+            </button>
+            <button class="region-button">
+                <span class="region-flag">🌍</span>
+                <span class="region-name">SECTION 5</span>
+            </button>
+            <button class="region-button">
+                <span class="region-flag">🌏</span>
+                <span class="region-name">SECTION 6</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main 3-Column Layout -->
+    <div class="main-container">
+        <!-- Left Sidebar - Trending -->
+        <aside class="sidebar-left">
+            <div class="trending-section">
+                <div class="section-title">🔥 TRENDING NOW</div>
+                <div class="trending-item">
+                    <span class="trending-rank">1</span>
+                    Major scandal rocks crypto community
+                </div>
+                <div class="trending-item">
+                    <span class="trending-rank">2</span>
+                    Trader loses everything on obvious scam
+                </div>
+                <div class="trending-item">
+                    <span class="trending-rank">3</span>
+                    New coin promises 10,000% returns
+                </div>
+                <div class="trending-item">
+                    <span class="trending-rank">4</span>
+                    Influencer caught red-handed
+                </div>
+                <div class="trending-item">
+                    <span class="trending-rank">5</span>
+                    Community discovers project is vaporware
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Content -->
+        <main class="content-center">
+            <div class="breaking-header">
+                <h2 class="breaking-title">BREAKING NEWS</h2>
+            </div>
+
+            <!-- Hero Article -->
+            <article class="hero-article" onclick="expandArticle(this)" 
+                     data-full-article="<p>Your featured article's full content goes here. This is the big story of the day that gets prominent placement.</p><p>Make it your most shocking, hilarious, or attention-grabbing piece.</p><p>Add as many paragraphs as needed to tell the story.</p>">
+                <div class="hero-image">📰</div>
+                <div class="hero-content">
+                    <span class="article-category">FEATURED</span>
+                    <h2 class="hero-title">Area Man Finally Understands Blockchain After Losing Everything</h2>
+                    <p class="hero-excerpt">Local investor reports breakthrough moment of clarity came exactly 3 seconds after final liquidation. "I get it now," he whispered into the void.</p>
+                </div>
+            </article>
+
+            <!-- Articles Grid -->
+            <div class="articles-grid">
+                <!-- Article 1 -->
+                <div class="article-card" onclick="expandArticle(this)" 
+                     data-full-article="<p>Full article content here.</p>">
+                    <div class="article-image">🚀</div>
+                    <div class="article-content">
+                        <span class="article-category">SECTION 1</span>
+                        <h3 class="article-title">New Whitepaper Just Says "Trust Me Bro" 47 Times</h3>
+                        <p class="article-excerpt">Revolutionary project documentation praised for honesty and brevity by community members.</p>
+                        <div class="read-more">READ FULL STORY →</div>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="article-card" onclick="expandArticle(this)" 
+                     data-full-article="<p>Full article content here.</p>">
+                    <div class="article-image">💎</div>
+                    <div class="article-content">
+                        <span class="article-category">SECTION 2</span>
+                        <h3 class="article-title">Holder Announces Diamond Hands While Secretly Panic Selling</h3>
+                        <p class="article-excerpt">"I'm never selling," declares investor currently filling out market sell order for entire position.</p>
+                        <div class="read-more">READ FULL STORY →</div>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="article-card" onclick="expandArticle(this)" 
+                     data-full-article="<p>Full article content here.</p>">
+                    <div class="article-image">📊</div>
+                    <div class="article-content">
+                        <span class="article-category">SECTION 3</span>
+                        <h3 class="article-title">Technical Analysis Predicts Price Will Go Up Or Down</h3>
+                        <p class="article-excerpt">Renowned chart expert draws lines, concludes movement definitely imminent in some direction.</p>
+                        <div class="read-more">READ FULL STORY →</div>
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="article-card" onclick="expandArticle(this)" 
+                     data-full-article="<p>Full article content here.</p>">
+                    <div class="article-image">🔥</div>
+                    <div class="article-content">
+                        <span class="article-category">SECTION 4</span>
+                        <h3 class="article-title">Community Shocked Dev Team Actual Real People</h3>
+                        <p class="article-excerpt">Discovery of human developers behind token causes widespread confusion, immediate sell-off.</p>
+                        <div class="read-more">READ FULL STORY →</div>
+                    </div>
+                </div>
+
+                <!-- Article 5 -->
+                <div class="article-card" onclick="expandArticle(this)" 
+                     data-full-article="<p>Full article content here.</p>">
+                    <div class="article-image">⚡</div>
+                    <div class="article-content">
+                        <span class="article-category">SECTION 5</span>
+                        <h3 class="article-title">Influencer Shills Coin, Surprised When It Dumps</h3>
+                        <p class="article-excerpt">"How could this happen?" asks KOL who promoted 47 identical projects this month alone.</p>
+                        <div class="read-more">READ FULL STORY →</div>
+                    </div>
+                </div>
+
+                <!-- Article 6 -->
+                <div class="article-card" onclick="expandArticle(this)" 
+                     data-full-article="<p>Full article content here.</p>">
+                    <div class="article-image">💰</div>
+                    <div class="article-content">
+                        <span class="article-category">SECTION 6</span>
+                        <h3 class="article-title">Trader Discovers Revolutionary New Strategy: Actually Reading</h3>
+                        <p class="article-excerpt">Local investor stuns community by checking project details before buying, deemed "weird" by peers.</p>
+                        <div class="read-more">READ FULL STORY →</div>
+                    </div>
+                </div>
+
+                <!-- Add 24 more articles here using the same template -->
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar-right">
+            <div class="ad-space">
+                YOUR AD SPACE
+                <br>
+                300x300
+            </div>
+            
+            <div class="social-feed">
+                <div class="section-title">💬 LATEST TWEETS</div>
+                <div class="tweet-item">
+                    <div class="tweet-author">@CryptoTrader</div>
+                    This is actually insane. Can't believe what just happened.
+                </div>
+                <div class="tweet-item">
+                    <div class="tweet-author">@WhaleWatch</div>
+                    Everyone needs to see this immediately. Thread 🧵
+                </div>
+                <div class="tweet-item">
+                    <div class="tweet-author">@DeFiGuru</div>
+                    I've been saying this for months but nobody listened...
+                </div>
+                <div class="tweet-item">
+                    <div class="tweet-author">@NFTCollector</div>
+                    Just aped in. Either brilliant or completely stupid.
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        function expandArticle(card) {
+            const category = card.querySelector('.article-category').textContent;
+            const title = card.querySelector('.article-title, .hero-title').textContent;
+            const articleBody = card.dataset.fullArticle || '<p>Article content will appear here.</p>';
+            
+            showArticleModal(category, title, articleBody);
+        }
+
+        function showArticleModal(category, title, body) {
+            let modal = document.getElementById('articleModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'articleModal';
+                modal.className = 'article-modal';
+                modal.innerHTML = `
+                    <div class="article-modal-content">
+                        <button class="close-modal" onclick="closeArticleModal()">×</button>
+                        <span class="modal-article-category" id="modalCategory"></span>
+                        <h2 class="modal-article-title" id="modalTitle"></h2>
+                        <div class="modal-article-body" id="modalBody"></div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) closeArticleModal();
+                });
+                
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) {
+                        closeArticleModal();
+                    }
+                });
+            }
+            
+            document.getElementById('modalCategory').textContent = category;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = body;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('articleModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+    <script src="js/character-animation.js"></script>
+</body>
+</html>
